@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Калькулятор</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="box">
+<?php
+session_start();
+if (isset($_SESSION['calc_errors'])) {
+    foreach ($_SESSION['calc_errors'] as $error) {
+        echo '<p style="color:red;">' . htmlspecialchars($error) . '</p>';
+    }
+    unset($_SESSION['calc_errors']);
+}
+?>
+<form action="calc.php" method="post">
+Число 1 <br>
+<input type="text" name="a"><br><br>
+Число 2 <br>
+<input type="text" name="b"><br><br>
+Операция <br>
+<select name="op">
+<option value="plus">+</option>
+<option value="minus">-</option>
+<option value="mul">*</option>
+<option value="div">/</option>
+</select>
+<br><br>
+<input type="submit" value="Считать">
+</form>
+</div>
+</body>
+</html>
